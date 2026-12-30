@@ -1,37 +1,209 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Academia Impacto — protótipo Orbit</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#180a0a;color:#fff}header{padding:28px 20px;text-align:center;background:linear-gradient(160deg,#180a0a,#ef444433)}h1{margin:6px 0;font-size:34px}.acc{color:#ef4444}.sub{opacity:.85}.badge{display:inline-block;border:1px solid #ef4444;color:#ef4444;padding:4px 10px;border-radius:99px;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;cursor:pointer}button.on{background:#ef4444;color:#111;font-weight:700}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px;border:1px solid #ef444455;border-radius:14px;cursor:pointer}.svc.sel{background:#ef4444;color:#111;font-weight:700}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ffffff33;background:#00000055;color:#fff}.cta{width:100%;background:#ef4444;color:#111;font-weight:800;padding:15px}
-.chat{background:#0b141a;border-radius:16px;padding:14px}.msg{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#1f2c34}.msg.me{margin-left:auto;background:#005c4b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a;padding:12px 0}.stamp{display:inline-flex;width:38px;height:38px;border:2px dashed #ef4444;border-radius:50%;align-items:center;justify-content:center;margin:3px}.stamp.full{background:#ef4444;color:#111}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{background:#ffffff0d;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:26px;color:#ef4444;display:block}small{opacity:.7}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia Impacto — Aula experimental | Protótipo Orbit</title>
+<meta name="description" content="Protótipo Orbit para a Academia Impacto, Vila Engenho Novo, Barueri: aula experimental, retenção e fidelidade do aluno.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#141416;--panel2:#1c1c1f;--red:#e10600;--red2:#ff2a1f;--txt:#f5f3ef;--mut:#b8b3aa;--line:#2b2b2e;--green:#25d366}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--txt);font-family:Barlow,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;letter-spacing:.14em;font-size:.72rem;padding:.35rem .7rem;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,10,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}.nav img{height:44px;width:auto;background:#fff;padding:3px 8px}
+.nav nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:.95rem}.nav nav a:hover{color:var(--red2)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;border:0;font-weight:800;padding:.85rem 1.4rem;text-transform:uppercase;letter-spacing:.06em;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:.2s}.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid #555;clip-path:none}.btn.small{padding:.55rem 1rem;font-size:.85rem}
+.hero{position:relative;min-height:96svh;display:flex;align-items:flex-end;padding:120px 0 54px}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.55),rgba(10,10,11,.25) 40%,rgba(10,10,11,.96) 88%),linear-gradient(90deg,rgba(10,10,11,.82),transparent 65%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+h1,h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.01em}
+h1{font-size:clamp(3rem,9vw,6.8rem);max-width:9ch;margin:18px 0}h1 em{font-style:normal;color:var(--red2)}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:56ch;color:#e9e4da}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.stats div{background:rgba(16,16,18,.92);padding:18px}.stats b{font-family:Anton;font-size:1.9rem;display:block;color:#fff}.stats span{color:var(--mut);font-size:.9rem}
+section{padding:84px 0}.kicker{color:var(--red2);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(2.2rem,5.5vw,3.8rem);margin:10px 0 14px}.lead{color:var(--mut);max-width:68ch;font-size:1.08rem}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.mod{position:relative;min-height:340px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-align:left;color:var(--txt);padding:0}
+.mod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.mod:hover img{transform:scale(1.06)}
+.mod:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.92))}
+.mod .in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px}.mod h3{font-family:Anton;font-size:1.7rem;text-transform:uppercase}.mod p{color:#ddd6ca;font-size:.95rem}.mod .pick{color:var(--red2);font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+.mod.sel{outline:3px solid var(--red);outline-offset:-3px}
+.flow{background:linear-gradient(180deg,#101012,#0a0a0b);border-block:1px solid var(--line)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}.step{border:1px solid var(--line);padding:.5rem .9rem;font-weight:700;color:var(--mut)}.step.on{background:var(--red);color:#fff;border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);padding:26px}.card h3{font-family:Anton;font-size:1.5rem;text-transform:uppercase;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}.chip{background:var(--panel2);border:1px solid #3a3a3e;color:var(--txt);padding:.65rem 1.05rem;font-weight:700;transition:.15s}.chip:hover{border-color:var(--red2)}.chip.sel{background:var(--red);border-color:var(--red);color:#fff}
+label{font-weight:700;display:block;margin-top:16px}input,select{width:100%;background:#0d0d0f;border:1px solid #3a3a3e;color:#fff;padding:.85rem 1rem;font:inherit;margin-top:6px}input:focus,select:focus{outline:2px solid var(--red)}
+.phone{background:#0b141a;border:1px solid #2a3942;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.phone .head{background:#1f2c34;padding:14px 16px;display:flex;gap:12px;align-items:center}.phone .head img{width:42px;height:42px;object-fit:cover;border-radius:50%;background:#fff}
+.phone .head b{display:block}.phone .head span{color:#8696a0;font-size:.85rem}
+.chat{padding:18px;min-height:330px;background:radial-gradient(circle at 20% 10%,#12222c,#0b141a 60%);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:10px;font-size:.95rem;animation:pop .35s}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg.in{background:#1f2c34;align-self:flex-start;border-top-left-radius:2px}.msg.out{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.msg small{display:block;text-align:right;color:#aebac1;font-size:.72rem;margin-top:4px}
+.note{font-size:.85rem;color:var(--mut)}
+.ret{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}.day{aspect-ratio:1;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-weight:800;color:var(--mut)}.day.done{background:var(--red);color:#fff;border-color:var(--red)}.day.today{outline:2px dashed var(--red2)}
+.bar{height:12px;background:#26262a;margin:10px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff7a1a);width:0;transition:width .7s}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}
+.pill{display:inline-block;padding:.18rem .6rem;border-radius:99px;font-size:.8rem;font-weight:800}.pill.ok{background:#12351f;color:#5eeaa0}.pill.risk{background:#3d1414;color:#ff8a80}.pill.new{background:#3a2c10;color:#ffc95e}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0}.kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px}.kpi b{font-family:Anton;font-size:2.2rem;display:block}.kpi span{color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:20px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}.col i{width:100%;background:linear-gradient(180deg,var(--red2),#7a0300);display:block;transition:height .8s}.col span{color:var(--mut);font-size:.8rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}.split img{height:100%;min-height:380px;width:100%;object-fit:cover}.split .txt{padding:42px;background:var(--panel)}
+ul.clean{list-style:none;padding:0;margin-top:16px}ul.clean li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}ul.clean li:before{content:"";width:10px;height:10px;background:var(--red);margin-top:8px;flex:none;transform:rotate(45deg)}
+footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut)}footer b{color:#fff}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--green);color:#06351a;font-weight:800;padding:.9rem 1.2rem;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.vis{opacity:1;transform:none}
+@media(max-width:860px){.nav nav{display:none}.stats,.kpis{grid-template-columns:repeat(2,1fr)}.mods,.grid2,.ret,.split{grid-template-columns:1fr}.mod{min-height:280px}section{padding:58px 0}.split .txt{padding:26px}table{font-size:.86rem}}
 </style></head><body>
-<header><div style="font-size:52px">🥊</div><span class="badge">Protótipo Orbit · Aula experimental organizada no WhatsApp</span><h1>Academia Impacto</h1><p class="sub">Barueri · R. Bélgica 32<br> · WhatsApp 11 98470-5464</p></header>
-<nav><button class="on" onclick="tab('cliente',this)">Cliente</button><button onclick="tab('dono',this)">Dono</button><button onclick="tab('whats',this)">WhatsApp</button><button onclick="tab('dash',this)">Dashboard</button></nav>
-<main>
-<section id="cliente"><div class="card"><h2>Pedir aula experimental</h2><div class="grid" id="svcs"></div>
-<input id="nome" placeholder="Seu nome"><input id="tel" placeholder="Seu WhatsApp">
-<select id="quando"><option>Hoje</option><option>Amanhã de manhã</option><option>Amanhã à tarde</option><option>Sábado</option></select>
-<textarea id="obs" placeholder="Detalhe do pedido (ex.: modelo, bairro, objetivo)"></textarea>
-<button class="cta" onclick="enviar()">Enviar pedido →</button><p id="ok"></p></div>
-<div class="card"><h3>⭐ Fidelidade</h3><div id="stamps"></div><small>Selinho a cada atendimento confirmado. Benefício definido pela casa (exemplo na demo).</small></div></section>
-<section id="dono" hidden><div class="card"><h2>Painel do dono — fila de hoje</h2><div id="fila"></div></div></section>
-<section id="whats" hidden><div class="card chat"><h2>💬 WhatsApp automático</h2><div id="chat"></div><button onclick="responder()">Cliente responde: “Confirmado!”</button></div></section>
-<section id="dash" hidden><div class="card"><h2>Dashboard da semana <small>(números fictícios da demo)</small></h2><div class="kpi"><div><b id="k1">23</b>pedidos</div><div><b>87%</b>confirmados</div><div><b>9</b>retornos lembrados</div></div><p>Fluxo: cliente pede pelo link → cai organizado aqui → confirmação e lembrete no WhatsApp → retorno programado, sem conversa solta.</p></div></section>
-<p style="text-align:center"><small>Protótipo demonstrativo feito pela Orbit para Academia Impacto. Nenhuma mensagem real é enviada.</small></p>
-</main><script>
-const SVCS=["Musculação", "Lutas", "Funcional", "Aula experimental"];let sel=SVCS[0],stamps=3;
-let fila=[{n:"Maria (demo)",s:SVCS[0],st:"Novo"},{n:"Carlos (demo)",s:SVCS[1]||SVCS[0],st:"Confirmado"}];
-function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function drawSvcs(){svcs.innerHTML=SVCS.map(s=>`<div class="svc ${s==sel?'sel':''}" onclick="sel='${s}';drawSvcs()">${s}</div>`).join('')}
-function drawFila(){filaEl=document.getElementById('fila');filaEl.innerHTML=fila.map((f,i)=>`<div class="row"><span><b>${f.n}</b><br>${f.s} · ${f.st}</span><button onclick="avancar(${i})">Avançar →</button></div>`).join('')||'Fila vazia'}
-function avancar(i){const ordem=["Novo","Confirmado","Em atendimento","Concluído"];let j=ordem.indexOf(fila[i].st);if(j<3)fila[i].st=ordem[j+1];if(fila[i].st=="Concluído"){stamps=Math.min(8,stamps+1);drawStamps()}drawFila()}
-function drawStamps(){stampsEl=document.getElementById('stamps');stampsEl.innerHTML=Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'full':''}">${i<stamps?'★':i+1}</span>`).join('')}
-function enviar(){let n=nome.value||"Cliente";fila.unshift({n,s:sel+" · "+quando.value,st:"Novo"});drawFila();document.getElementById('k1').textContent=+document.getElementById('k1').textContent+1;
-chat.innerHTML=`<div class="msg">Oi, ${n}! Aqui é da Academia Impacto 👋 Recebemos seu pedido: <b>${sel}</b> (${quando.value}). Já confirmamos por aqui e te lembramos antes, tá?</div>`;
-ok.textContent="✅ Pedido enviado! Veja nas abas Dono e WhatsApp como ele chega organizado."}
-function responder(){chat.innerHTML+=`<div class="msg me">Confirmado! 👍</div><div class="msg">Perfeito! Te esperamos. Qualquer mudança é só chamar aqui.</div>`;if(fila[0]){fila[0].st="Confirmado";drawFila()}}
-drawSvcs();drawFila();drawStamps();
-chat.innerHTML=`<div class="msg">Oi! Aqui é da Academia Impacto. Seu horário está chegando — confirma pra gente? Responda <b>SIM</b> 👍</div>`;
+<header><div class="wrap nav"><img src="assets/logo.jpg" alt="Academia Impacto"><nav>
+<a href="#modalidades">Modalidades</a><a href="#experimental">Aula experimental</a><a href="#fidelidade">Fidelidade</a><a href="#painel">Painel do dono</a></nav>
+<a class="btn small" href="#experimental">Quero treinar</a></div></header>
+
+<div class="hero"><div class="bg"><img src="assets/hero-grupo.jpg" alt="Turma da Academia Impacto reunida no tatame"></div>
+<div class="wrap"><span class="tag">Vila Engenho Novo · Barueri</span>
+<h1>Seu resultado começa no <em>ambiente certo</em></h1>
+<p>Musculação, lutas e Cross Impacto num só lugar, das 5h às 22h. Escolha a modalidade, marque a aula experimental em menos de um minuto e receba tudo organizado no WhatsApp — sem depender de resposta manual.</p>
+<div class="cta"><a class="btn" href="#experimental">Marcar aula experimental</a><a class="btn ghost" href="#modalidades">Ver modalidades</a></div>
+<div class="stats">
+<div><b>5h–22h</b><span>segunda a sexta · sáb. 8h–14h</span></div>
+<div><b>+15 anos</b><span>transformando vidas em Barueri</span></div>
+<div><b>4,6</b><span>nota no Google · 139 avaliações</span></div>
+<div><b>7</b><span>modalidades para todos os níveis</span></div></div>
+</div></div>
+
+<section id="modalidades"><div class="wrap reveal">
+<span class="kicker">Modalidades reais da casa</span><h2>Escolha onde você vai suar</h2>
+<p class="lead">Toque numa modalidade para já começar o agendamento da experimental nela. Aceitamos TotalPass e Wellhub (antigo Gympass).</p>
+<div class="mods" id="mods"></div></div></section>
+
+<section class="flow" id="experimental"><div class="wrap reveal">
+<span class="kicker">Automação Orbit · fluxo do aluno</span><h2>Aula experimental sem fricção</h2>
+<p class="lead">Hoje o convite da bio manda chamar no WhatsApp e esperar. Aqui o aluno se agenda sozinho, a academia recebe tudo pronto e o lembrete sai automático. Experimente o fluxo completo:</p>
+<div class="steps" id="steps"><span class="step on">1 · Modalidade</span><span class="step">2 · Dia e horário</span><span class="step">3 · Seus dados</span><span class="step">4 · Confirmado</span></div>
+<div class="grid2">
+<div class="card">
+<h3>Qual treino você quer conhecer?</h3>
+<div class="chips" id="modChips"></div>
+<h3>Dia</h3><div class="chips" id="dayChips"></div>
+<h3>Horário</h3><div class="chips" id="timeChips"></div>
+<label>Seu nome<input id="nome" placeholder="Ex.: Mariana Silva" autocomplete="name"></label>
+<label>Seu objetivo<select id="objetivo"><option>Emagrecer e ganhar condicionamento</option><option>Ganhar massa muscular</option><option>Aprender uma luta do zero</option><option>Voltar a treinar depois de um tempo parado</option><option>Meu filho(a) — turma kids</option></select></label>
+<p style="margin-top:22px"><button class="btn" id="confirmBtn">Confirmar experimental</button></p>
+<p class="note" id="flowMsg" style="margin-top:12px">Demonstração: nada é enviado de verdade. Ao confirmar, veja a conversa simulada ao lado e o painel do dono atualizar abaixo.</p>
+</div>
+<div class="phone"><div class="head"><img src="assets/logo.jpg" alt=""><div><b>Academia Impacto</b><span>online · responde na hora (automação)</span></div></div>
+<div class="chat" id="chat">
+<div class="msg in">Oi! Aqui é a Academia Impacto. Quer conhecer a casa com uma aula experimental? É só escolher a modalidade aqui do lado que eu já reservo seu horário.<small>agora</small></div>
+</div></div>
+</div></div></section>
+
+<section id="fidelidade"><div class="wrap reveal">
+<span class="kicker">Retenção · o aluno que volta</span><h2>Fidelidade que segura o aluno</h2>
+<p class="lead">Aluno que some na terceira semana é mensalidade perdida. O sistema acompanha a frequência, premia a constância e avisa a equipe antes do aluno desistir — não depois.</p>
+<div class="ret">
+<div class="card"><h3>Cartão de constância do aluno</h3>
+<p class="note">Exemplo ilustrativo. Toque nos dias para simular os check-ins da semana:</p>
+<div class="streak" id="streak"></div>
+<p><b id="streakTxt">3 treinos esta semana</b> · sequência de <b>11 dias</b></p>
+<div class="bar"><i id="ptsBar"></i></div>
+<p class="note"><span id="ptsTxt">340</span> pontos Impacto — faltam <span id="faltaTxt">160</span> para a avaliação física gratuita. Pontos também viram desconto na renovação e brinde da loja.</p></div>
+<div class="card"><h3>Radar de alunos em risco</h3>
+<p class="note">Quem faltou 7+ dias entra aqui e recebe uma mensagem de resgate automática, no tom da casa. Teste o botão:</p>
+<table><tr><th>Aluno (exemplo)</th><th>Último treino</th><th></th></tr>
+<tr><td>Carlos M. · Muay Thai</td><td><span class="pill risk">há 9 dias</span></td><td><button class="btn small rescue" data-n="Carlos">Resgatar</button></td></tr>
+<tr><td>Beatriz L. · Musculação</td><td><span class="pill risk">há 12 dias</span></td><td><button class="btn small rescue" data-n="Beatriz">Resgatar</button></td></tr>
+<tr><td>Pedro H. · Cross Impacto</td><td><span class="pill ok">ontem</span></td><td><span class="pill ok">em dia</span></td></tr></table>
+<p class="note" id="rescueMsg" style="margin-top:14px"></p></div>
+</div></div></section>
+
+<section class="flow" id="painel"><div class="wrap reveal">
+<span class="kicker">Painel do dono · dados fictícios de demonstração</span><h2>A academia inteira numa tela</h2>
+<p class="lead">Experimentais marcadas, comparecimento, conversão em matrícula e alunos em risco — sem planilha e sem caçar conversa no WhatsApp.</p>
+<div class="kpis">
+<div class="kpi"><b id="kExp">27</b><span>experimentais no mês</span></div>
+<div class="kpi"><b>63%</b><span>viraram matrícula</span></div>
+<div class="kpi"><b>412</b><span>alunos ativos</span></div>
+<div class="kpi"><b id="kRisk">18</b><span>alunos em risco de evasão</span></div></div>
+<div class="grid2">
+<div class="card"><h3>Experimentais da semana</h3><div class="chart" id="chart"></div>
+<p class="note">Gráfico ilustrativo. Confirme uma experimental acima e veja a sexta subir.</p></div>
+<div class="card"><h3>Próximas experimentais</h3>
+<table><thead><tr><th>Aluno</th><th>Modalidade</th><th>Quando</th><th>Status</th></tr></thead><tbody id="agenda">
+<tr><td>Juliana R.</td><td>Muay Thai</td><td>Hoje · 19h</td><td><span class="pill new">confirmada</span></td></tr>
+<tr><td>Thiago A.</td><td>Musculação</td><td>Amanhã · 6h</td><td><span class="pill new">confirmada</span></td></tr>
+<tr><td>Família Souza</td><td>Muay Thai Kids</td><td>Sábado · 9h</td><td><span class="pill new">confirmada</span></td></tr>
+</tbody></table></div>
+</div></div></section>
+
+<section><div class="wrap reveal"><div class="split">
+<img src="assets/musculacao.jpg" alt="Salão de musculação da Academia Impacto">
+<div class="txt"><span class="kicker">Estrutura</span><h2>Completa, do tatame ao supino</h2>
+<ul class="clean">
+<li>Salão de musculação completo e área de lutas com ringue</li>
+<li>Professores especializados em artes marciais e preparação física</li>
+<li>Vestiários completos e armários</li>
+<li>Projeto social e turmas kids — a comunidade faz parte do treino</li>
+<li>TotalPass e Wellhub aceitos</li></ul>
+<p style="margin-top:22px"><a class="btn" href="#experimental">Vem conhecer</a></p></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<p><b>Academia Impacto</b> · R. Bélgica, 32 – 1º andar, Vila Engenho Novo, Barueri/SP · (11) 98470-5464 · @academia_i</p>
+<p>Seg–sex 5h–22h · Sáb 8h–14h. Fotos reais da academia (Instagram/site oficial). Protótipo demonstrativo Orbit — números do painel e conversas são fictícios; nenhum dado é coletado.</p>
+</div></footer>
+<a class="fab" href="#experimental">Aula experimental</a>
+<script>
+const MODS=[
+{n:'Musculação',d:'Salão completo, do iniciante ao avançado, a partir das 5h.',img:'assets/musculacao.jpg',t:['5h','6h','7h','12h','17h','18h','19h','20h']},
+{n:'Muay Thai',d:'A arte das oito armas com a equipe da casa — adulto e kids.',img:'assets/kids.jpg',t:['7h','12h','18h','19h','20h']},
+{n:'Boxe',d:'Turmas de manhã e à noite, inclusive terças e quintas às 21h.',img:'assets/ringue.jpg',t:['7h','18h','19h','21h']},
+{n:'Jiu-Jitsu',d:'Equipe B9JJ Team Silvério: adulto e infantil, do primeiro kimono à faixa preta.',img:'assets/jiu-jitsu.jpg',t:['12h','19h','20h']},
+{n:'Cross Impacto',d:'Treino híbrido de força e condicionamento para sair do platô.',img:'assets/turma.jpg',t:['6h','7h','12h','18h','19h']},
+{n:'Funcional e Capoeira',d:'Mobilidade, ritmo e condicionamento para todas as idades.',img:'assets/hero-grupo.jpg',t:['7h','17h','18h']}];
+const DAYS=['Hoje','Amanhã','Quarta','Quinta','Sexta','Sábado'];
+let sel={mod:null,day:null,time:null};
+const $=s=>document.querySelector(s);
+$('#mods').innerHTML=MODS.map((m,i)=>`<button class="mod" data-i="${i}"><img src="${m.img}" alt="${m.n} na Academia Impacto"><span class="in"><span class="pick">Experimental grátis</span><h3>${m.n}</h3><p>${m.d}</p></span></button>`).join('');
+function chips(el,items,key){el.innerHTML=items.map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('');
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel[key]=c.dataset.v;if(key==='mod')times();sync();});}
+chips($('#modChips'),MODS.map(m=>m.n),'mod');chips($('#dayChips'),DAYS,'day');
+function times(){const m=MODS.find(x=>x.n===sel.mod);chips($('#timeChips'),m?m.t:['6h','12h','18h','19h'],'time');sel.time=null;}
+times();
+document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{const m=MODS[+b.dataset.i];
+ document.querySelectorAll('.mod').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+ [...$('#modChips').children].forEach(c=>c.classList.toggle('sel',c.dataset.v===m.n));sel.mod=m.n;times();sync();
+ document.getElementById('experimental').scrollIntoView({behavior:'smooth'});});
+function sync(){const n=sel.mod?(sel.day&&sel.time?2:1):0;
+ [...$('#steps').children].forEach((e,i)=>e.classList.toggle('on',i<=n));}
+function msg(txt,out){const d=document.createElement('div');d.className='msg '+(out?'out':'in');d.innerHTML=txt+'<small>agora</small>';$('#chat').appendChild(d);}
+let chartData=[3,4,5,4,6,2,0];
+function drawChart(){const max=Math.max(...chartData);$('#chart').innerHTML=chartData.map((v,i)=>`<div class="col"><b>${v||''}</b><i style="height:${v/max*78}%"></i><span>${['seg','ter','qua','qui','sex','sáb','dom'][i]}</span></div>`).join('');}
+drawChart();
+$('#confirmBtn').onclick=()=>{
+ const nome=$('#nome').value.trim();
+ if(!sel.mod||!sel.day||!sel.time||!nome){$('#flowMsg').textContent='Falta pouco: escolha modalidade, dia, horário e diga seu nome para reservar.';return;}
+ const first=nome.split(' ')[0];
+ msg(`Oi! Sou ${first}. Quero uma aula experimental de <b>${sel.mod}</b>, ${sel.day.toLowerCase()} às ${sel.time}. Meu objetivo: ${$('#objetivo').value.toLowerCase()}.`,true);
+ setTimeout(()=>msg(`Fechado, ${first}! Sua experimental de <b>${sel.mod}</b> está reservada: <b>${sel.day} às ${sel.time}</b>, na R. Bélgica, 32. Chegue 10 minutinhos antes com roupa de treino e garrafinha. Amanhã eu te mando um lembrete por aqui. Bora?`),700);
+ setTimeout(()=>msg(`E já deixei seu cartão de constância criado: cada treino soma pontos Impacto que viram avaliação física e desconto na renovação.`),1600);
+ const tr=document.createElement('tr');tr.innerHTML=`<td>${nome}</td><td>${sel.mod}</td><td>${sel.day} · ${sel.time}</td><td><span class="pill new">nova — automação</span></td>`;
+ $('#agenda').prepend(tr);
+ $('#kExp').textContent=+$('#kExp').textContent+1;chartData[4]++;drawChart();
+ [...$('#steps').children].forEach(e=>e.classList.add('on'));
+ $('#flowMsg').innerHTML='<b>Reservado na demonstração.</b> Repare: a conversa ao lado e o painel do dono abaixo já atualizaram sozinhos — é isso que a automação faz por você.';};
+const dias=['S','T','Q','Q','S','S','D'];let done=[1,1,0,1,0,0,0];
+function drawStreak(){$('#streak').innerHTML=dias.map((d,i)=>`<button class="day ${done[i]?'done':''} ${i===3?'today':''}" data-i="${i}">${d}</button>`).join('');
+ document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{done[+b.dataset.i]^=1;drawStreak();});
+ const n=done.reduce((a,b)=>a+b,0);$('#streakTxt').textContent=n+(n===1?' treino':' treinos')+' esta semana';
+ const pts=220+n*40;$('#ptsTxt').textContent=pts;$('#faltaTxt').textContent=Math.max(0,500-pts);$('#ptsBar').style.width=Math.min(100,pts/5)+'%';}
+drawStreak();
+document.querySelectorAll('.rescue').forEach(b=>b.onclick=()=>{const n=b.dataset.n;
+ $('#rescueMsg').innerHTML=`Mensagem de resgate simulada para <b>${n}</b>: “Fala, ${n}! Sentimos sua falta no treino. Que tal voltar essa semana? Sua turma segue no mesmo horário e a gente monta um treino leve pra retomar.” — enviada automaticamente, sem ninguém precisar lembrar.`;
+ b.textContent='Enviado';b.disabled=true;$('#kRisk').textContent=+$('#kRisk').textContent-1;});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('vis')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 </script></body></html>
